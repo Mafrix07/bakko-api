@@ -1,0 +1,41 @@
+# Secrets : jamais dans le dépôt (.env.example reste versionné)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tests et outils
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Django
+staticfiles/
+/media/
+*.log
+*.sqlite3
+
+# Sauvegardes de la base (données personnelles)
+*.dump
+*.sql.gz
+/backups/
+
+# Éditeurs et système
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

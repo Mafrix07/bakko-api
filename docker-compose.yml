@@ -1,0 +1,21 @@
+# PostgreSQL de développement pour Bakko API (séparé du Supabase local de bakko-app).
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: bakko-api-db
+    environment:
+      POSTGRES_DB: bakko
+      POSTGRES_USER: bakko
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bakko-local-only}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - bakko-api-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bakko -d bakko"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  bakko-api-db:
